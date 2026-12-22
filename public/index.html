@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignMinutes — meetings everyone can follow</title>
+<meta name="description" content="ASL signing and speech in one timeline, turned into minutes and action items. Powered by the Sign-Speak API (IRIS 5).">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>SignMinutes</h1>
+  <p class="tagline">Meetings everyone can follow. ASL signing and speech land in one timeline, then become minutes.</p>
+  <p id="api-status" role="status">Checking API connection…</p>
+</header>
+
+<main>
+  <section aria-labelledby="capture-heading">
+    <h2 id="capture-heading">1. Capture</h2>
+
+    <div class="card">
+      <h3>Live camera and microphone</h3>
+      <p>Streams your camera to Sign-Speak over WebRTC. Signing becomes English captions; speech is transcribed on the same timeline. Media is processed by the Sign-Speak API.</p>
+      <video id="preview" autoplay muted playsinline aria-label="Camera preview"></video>
+      <p id="live-caption" class="caption" aria-live="polite">Live captions will appear here.</p>
+      <div class="row">
+        <button id="btn-live-start" type="button">Start live session</button>
+        <button id="btn-sign-toggle" type="button" disabled>Start signing</button>
+        <button id="btn-live-stop" type="button" disabled>End session</button>
+      </div>
+      <p id="live-status" role="status"></p>
+    </div>
+
+    <div class="card">
+      <h3>Upload a clip</h3>
+      <p>No camera handy? Upload a sign-language video or a speech recording. Clips up to about 50 MB.</p>
+      <div class="row">
+        <label>Sign video <input id="file-sign" type="file" accept="video/*"></label>
+        <button id="btn-upload-sign" type="button">Translate sign video</button>
+      </div>
+      <div class="row">
+        <label>Speech audio/video <input id="file-audio" type="file" accept="audio/*,video/*"></label>
+        <button id="btn-upload-audio" type="button">Transcribe speech</button>
+      </div>
+      <p id="upload-status" role="status"></p>
+    </div>
+
+    <div class="card">
+      <h3>Add an entry manually</h3>
+      <form id="manual-form">
+        <label>Speaker
+          <select id="manual-speaker">
+            <option>Signer</option>
+            <option>Speaker</option>
+          </select>
+        </label>
+        <label>Text <input id="manual-text" type="text" required autocomplete="off" placeholder="e.g. Alex will send the draft by Friday"></label>
+        <button type="submit">Add to timeline</button>
+      </form>
+      <div class="row">
+        <button id="btn-sample" type="button">Load sample meeting (demo data)</button>
+        <button id="btn-clear" type="button">Clear timeline</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="timeline-heading">
+    <h2 id="timeline-heading">2. Timeline</h2>
+    <p id="sample-banner" class="banner" hidden>Sample meeting loaded. This is demonstration data, not API output.</p>
+    <ol id="timeline" aria-live="polite"></ol>
+    <p id="timeline-empty">Nothing yet. Start a live session, upload a clip, add an entry, or load the sample meeting.</p>
+  </section>
+
+  <section aria-labelledby="minutes-heading">
+    <h2 id="minutes-heading">3. Minutes</h2>
+    <div class="row">
+      <button id="btn-minutes" type="button">Generate minutes</button>
+      <button id="btn-export" type="button" disabled>Download Markdown</button>
+    </div>
+    <div id="minutes-output" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Privacy: live and uploaded media is sent to the Sign-Speak API for recognition. The timeline is stored only in this browser (localStorage). Only use recordings of people who agreed to be recorded.</p>
+  <p>Built for the Sign-Speak IRIS 5 hackathon. Transcription by the Sign-Speak API.</p>
+</footer>
+
+<script src="minutes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

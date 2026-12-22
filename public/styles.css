@@ -1,0 +1,61 @@
+:root {
+  --bg: #0b0f14;
+  --surface: #151d27;
+  --text: #f4f7fa;
+  --muted: #b9c6d4;
+  --accent: #ffd166;
+  --accent-text: #1a1405;
+  --border: #3a4a5c;
+  --focus: #7dd3fc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto; max-width: 920px; padding: 24px 16px 48px;
+  background: var(--bg); color: var(--text);
+  font: 18px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+h1 { font-size: 2.4rem; margin: 0 0 4px; }
+h2 { font-size: 1.5rem; margin: 36px 0 12px; }
+h3 { margin: 0 0 8px; }
+.tagline { color: var(--muted); margin: 0 0 8px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px; margin: 14px 0;
+}
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 12px 0; }
+button {
+  background: var(--accent); color: var(--accent-text); border: 0;
+  border-radius: 8px; padding: 12px 18px; font-size: 1rem; font-weight: 650;
+  cursor: pointer; min-height: 48px;
+}
+button:disabled { background: #44536a; color: #cbd5e1; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--focus); outline-offset: 2px;
+}
+input, select {
+  background: #0e151f; color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px; font-size: 1rem; min-height: 48px;
+}
+label { display: grid; gap: 6px; font-weight: 600; }
+#manual-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+#manual-text { min-width: min(420px, 80vw); }
+video { width: 100%; max-height: 360px; background: #000; border-radius: 10px; }
+.caption {
+  font-size: 1.6rem; font-weight: 650; min-height: 2.4em;
+  background: #000; border: 2px solid var(--accent); border-radius: 10px; padding: 14px;
+}
+.banner {
+  border: 2px dashed var(--accent); border-radius: 10px; padding: 10px 14px; font-weight: 650;
+}
+#timeline { list-style: none; padding: 0; }
+#timeline li {
+  background: var(--surface); border: 1px solid var(--border); border-left: 6px solid var(--muted);
+  border-radius: 10px; padding: 12px 14px; margin: 10px 0; font-size: 1.15rem;
+}
+#timeline li.signer { border-left-color: var(--accent); }
+#timeline .who { font-weight: 750; }
+#timeline .meta { color: var(--muted); font-size: 0.9rem; }
+#minutes-output { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 6px 18px; }
+#minutes-output:empty { display: none; }
+footer { color: var(--muted); margin-top: 40px; font-size: 0.95rem; }
+[role="status"] { min-height: 1.4em; }
