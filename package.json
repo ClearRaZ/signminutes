@@ -1,0 +1,1 @@
+{"description":"ASL signing and speech in one meeting timeline, turned into minutes. Powered by the Sign-Speak API (IRIS 5).","engines":{"node":">=18"},"main":"server.js","name":"signminutes","private":true,"scripts":{"start":"node server.js","test":"node test/minutes.test.js"},"version":"0.1.0"}
